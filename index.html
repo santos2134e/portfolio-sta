@@ -34,6 +34,21 @@
          background:linear-gradient(180deg,#e9c766,#c9a227); color:#241a02;
          text-decoration:none; font-size:17px; font-weight:bold; }
   footer { margin-top:28px; text-align:center; font-size:12px; color:#8a743a; }
+  .ponto { display:inline-block; width:8px; height:8px; border-radius:50%; background:#7dc24a;
+           margin:0 5px 1px 0; animation:pulso 1.6s infinite; }
+  @keyframes pulso { 0%{opacity:1} 50%{opacity:.25} 100%{opacity:1} }
+  .nums { display:flex; gap:12px; margin-bottom:14px; }
+  .num { flex:1; text-align:center; background:#191204; border:1px solid #6b5518; border-radius:12px; padding:12px 6px; }
+  .num .valor { display:block; font-family:Arial, Helvetica, sans-serif; font-weight:900;
+                font-size:30px; color:#e9c766; }
+  .num small { display:block; margin-top:4px; font-size:12px; line-height:1.4; color:#cbb27a; }
+  .barra-rot { display:flex; justify-content:space-between; font-size:13px; color:#d9c99a; margin:10px 0 4px; }
+  .barra-rot strong { color:#e9c766; font-family:Arial, Helvetica, sans-serif; }
+  .barra { height:12px; background:#191204; border:1px solid #6b5518; border-radius:8px; overflow:hidden; }
+  .barra i { display:block; height:100%; width:0; border-radius:8px;
+             background:linear-gradient(90deg,#c9a227,#e9c766); transition:width 1.4s ease; }
+  .res-txt { margin-top:12px; }
+  .res-data { margin-top:10px; font-size:12px; color:#a68d4f; text-align:center; }
 </style>
 </head>
 <body>
@@ -45,6 +60,23 @@
   </div>
   <p class="quem">Soluções digitais para negócios do Vale do Ivaí: sites, conteúdo
   e presença nas redes — feitos com capricho, preço justo e atendimento de verdade.</p>
+
+  <h2><span class="ponto"></span>RESULTADOS REAIS</h2>
+  <div class="card">
+    <div class="nums">
+      <div class="num"><span class="valor" data-alvo="249" data-sufixo=" mil">0</span><small>visualizações num único vídeo das nossas redes</small></div>
+      <div class="num"><span class="valor" data-alvo="82" data-prefixo="+" data-sufixo="%">0</span><small>de crescimento de seguidores em 24 horas</small></div>
+    </div>
+    <div class="barra-rot"><span>Instagram</span><strong>~180 mil views</strong></div>
+    <div class="barra"><i data-w="100"></i></div>
+    <div class="barra-rot"><span>Facebook</span><strong>69.104 views</strong></div>
+    <div class="barra"><i data-w="38"></i></div>
+    <p class="res-txt">O vídeo <strong>“Banho de Canela da Virada”</strong>, da Tenda de Oxalá — marca que a STA
+    cria e opera — somou 504 comentários e 135 compartilhamentos no Facebook e 6.022 curtidas
+    no Instagram. Os seguidores da marca saltaram de 289 para 526 em um dia.
+    É esse trabalho que a gente faz pelo seu negócio.</p>
+    <p class="res-data">Números reais, conferidos nas plataformas em 26/12/2026.</p>
+  </div>
 
   <h2>O QUE FAZEMOS</h2>
   <div class="serv">🌐 Sites profissionais
@@ -63,7 +95,7 @@
   <div class="card">
     <h3>Páginas de links que vendem</h3>
     <p>Páginas de bio com produtos e preços clicáveis, feitas sob medida pra cada cliente —
-    como a da <a href="https://santos2134e.github.io/links-tenda/">Tenda de Oxalá</a>.</p>
+    como a da Tenda de Oxalá.</p>
   </div>
   <div class="card">
     <h3>Frentes da casa</h3>
@@ -86,5 +118,26 @@
 
   <footer>Desenvolvido pela STA Soluções</footer>
 </main>
+<script>
+  function animaNumero(el) {
+    var alvo = parseInt(el.getAttribute('data-alvo'), 10);
+    var pre = el.getAttribute('data-prefixo') || '';
+    var suf = el.getAttribute('data-sufixo') || '';
+    var ini = null, dur = 1500;
+    function passo(ts) {
+      if (!ini) ini = ts;
+      var p = Math.min((ts - ini) / dur, 1);
+      el.textContent = pre + Math.round(alvo * p) + suf;
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  document.querySelectorAll('.valor').forEach(animaNumero);
+  setTimeout(function () {
+    document.querySelectorAll('.barra i').forEach(function (b) {
+      b.style.width = b.getAttribute('data-w') + '%';
+    });
+  }, 250);
+</script>
 </body>
 </html>
